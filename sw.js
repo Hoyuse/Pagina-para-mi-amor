@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuestro-amor-v4';
+const CACHE_NAME = 'nuestro-amor-v5';
 const urlsToCache = [
   './',
   './index.html',
