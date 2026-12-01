@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuestro-amor-v5';
+const CACHE_NAME = 'nuestro-amor-v6';
 const urlsToCache = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName !== CACHE_NAME && cacheName !== 'wrapped-media-v1') {
             return caches.delete(cacheName);
           }
         })
@@ -54,6 +54,20 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Fotos comprimidas de "Nuestro 2026": se guardan la primera vez y luego
+  // salen del caché al instante (nunca cambian de contenido)
+  if (event.request.method === 'GET' && /\/wrapped-media\/.+\.webp$/.test(new URL(event.request.url).pathname)) {
+    event.respondWith(
+      caches.open('wrapped-media-v1').then(cache =>
+        cache.match(event.request).then(hit => hit || fetch(event.request).then(res => {
+          if (res && res.status === 200) cache.put(event.request, res.clone());
+          return res;
+        }))
+      )
     );
     return;
   }

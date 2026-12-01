@@ -41,11 +41,19 @@
 
     const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
     const MES_NOMBRE = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-    // Peso aproximado (KB) de cada archivo del álbum: así el Wrapped prefiere
-    // las fotos más livianas y carga rápido en el celular.
-    const WR_SIZES = {'2026-08-16-16-17-58-905.jpg':6221,'2026-08-16-16-18-08-267.jpg':6393,'2026-08-16-16-34-10-116.jpg':2319,'2026-08-16-16-34-13-510.jpg':3071,'2026-08-16-16-39-38-280.jpg':5814,'2026-08-16-16-39-40-049.jpg':5850,'20260810_174606-IMG_STYLE.jpg':204,'20260810_174857-IMG_STYLE.jpg':143,'IMG_20260210_155213477.jpg':2397,'IMG_20260219_142510485_HDR.jpg':2638,'IMG_20260219_142512986.jpg':2399,'IMG_20260219_142519947.jpg':2424,'IMG_20260219_142521815.jpg':2427,'IMG_20260219_142524445.jpg':2666,'IMG_20260219_142534721.jpg':2445,'IMG_20260219_142536624.jpg':2705,'IMG_20260219_142545367.jpg':2738,'IMG_20260219_142559115.jpg':2642,'IMG_20260219_142606381.jpg':2388,'IMG_20260219_142610619.jpg':2382,'IMG_20260219_142613571.jpg':2332,'IMG_20260219_142615361.jpg':2620,'IMG_20260219_142622626_HDR.jpg':2618,'IMG_20260219_142627922_HDR.jpg':2301,'IMG_20260219_143437693_HDR.jpg':3099,'IMG_20260308_162651873.jpg':2332,'IMG_20260313_164358492_HDR.jpg':3323,'IMG_20260313_164358492_HDR~2.jpg':2487,'IMG_20260313_164404817_HDR.jpg':3972,'IMG_20260411_174657314.jpg':2387,'IMG_20260411_174706500.jpg':2368,'IMG_20260411_175831699.jpg':2587,'IMG_20260411_175842333.jpg':3165,'IMG_20260421_153727918.jpg':2488,'IMG_20260421_153733603.jpg':2566,'IMG_20260421_153739017.jpg':2480,'IMG_20260421_153742915.jpg':2441,'IMG_20260421_153745257.jpg':2488,'IMG_20260421_153904156.jpg':2434,'IMG_20260421_153907436.jpg':2958,'IMG_20260421_153912093_HDR.jpg':2613,'IMG_20260421_155720226.jpg':1846,'IMG_20260421_155801128-COLLAGE.jpg':736,'IMG_20260421_155801128.jpg':1996,'IMG_20260421_155854643.jpg':1935,'IMG_20260421_160118899.jpg':1815,'IMG_20260421_160125625.jpg':1874,'IMG_20260421_160136221.jpg':2083,'IMG_20260421_160141539.jpg':2157,'IMG_20260422_134241295_HDR.jpg':6865,'IMG_20260422_134243060.jpg':7687,'IMG_20260510_162936477.jpg':2000,'IMG_20260510_162938304.jpg':2171,'IMG_20260510_162946104_HDR.jpg':1916,'IMG_20260510_164448530.jpg':2151,'IMG_20260510_164454334_HDR.jpg':2197,'IMG_20260510_164457121.jpg':2312,'IMG_20260510_164500314.jpg':2257,'IMG_20260510_164509543_HDR.jpg':2171,'IMG_20260510_164511286_HDR.jpg':2171,'IMG_20260510_164513116_HDR.jpg':2201,'IMG_20260510_164514959_HDR.jpg':2169,'IMG_20260510_164516467.jpg':2407,'IMG_20260510_164519222.jpg':1938,'IMG_20260510_164631622_HDR.jpg':2148,'IMG_20260510_164634560_HDR.jpg':2033,'IMG_20260523_173312565.jpg':2155,'IMG_20260523_173313419.jpg':2102,'IMG_20260523_173318841.jpg':2191,'IMG_20260523_173319854.jpg':2165,'IMG_20260523_173325009.jpg':2091,'IMG_20260719_144715399_HDR.jpg':2768,'IMG_20260719_144729580.jpg':2073,'IMG_20260719_144734537.jpg':1786,'IMG_20260719_144735415.jpg':1902,'IMG_20260719_144739155.jpg':1899,'IMG_20260719_144743345_HDR.jpg':2488,'IMG_20260719_144749431.jpg':2041,'IMG_20260719_144850344.jpg':1714,'IMG_20260719_144857755_HDR.jpg':1881,'IMG_20260802_162302712.jpg':800,'IMG_20260802_162312703.jpg':734,'IMG_20260802_162341524_HDR.jpg':753,'IMG_20260802_162346401.jpg':677,'IMG_20260802_162349498.jpg':690,'IMG_20260802_162401329.jpg':725,'IMG_20260802_162431407.jpg':748,'IMG_20260802_162438828.jpg':785,'IMG_20260802_162505194.jpg':683,'IMG_20260802_162517178.jpg':692,'IMG_20260808_170116426_HDR.jpg':2185,'IMG_20260808_174438899_HDR.jpg':980,'IMG_20260808_174441003_HDR.jpg':981,'IMG_20260808_174443177_HDR.jpg':957,'IMG_20260808_174447089.jpg':1039,'IMG_20260808_174448381_HDR.jpg':897,'IMG_20260822_183300871.jpg':630,'IMG_20260822_183304362.jpg':705,'IMG_20260822_183311753.jpg':764,'IMG_20260822_183324278.jpg':722,'IMG_20260822_183337433.jpg':585,'IMG_20260822_183340955.jpg':740,'IMG_20260822_183342117.jpg':748,'VID_20260310_153946255.mp4':16326,'VID_20260310_154133628.mp4':16482,'VID_20260310_154204295.mp4':14655,'VID_20260310_154234627.mp4':11324,'VID_20260310_154438853.mp4':15611,'VID_20260310_154601073.mp4':7880,'VID_20260310_154638510.mp4':9894,'VID_20260310_154743528.mp4':9665};
-    const kb = m => WR_SIZES[m.src.split('/').pop()] || 2500;
-    const LIGHT_KB = 1200;
+    // Versiones comprimidas (WebP) de cada foto, en wrapped-media/md (1080px)
+    // y wrapped-media/sm (420px). Si se agrega una foto nueva al álbum sin
+    // versión comprimida, se usa la original.
+    const WR_THUMBS = new Set(['2026-08-16-16-17-58-905','2026-08-16-16-18-08-267','2026-08-16-16-34-10-116','2026-08-16-16-34-13-510','2026-08-16-16-39-38-280','2026-08-16-16-39-40-049','20260810_174606-IMG_STYLE','20260810_174857-IMG_STYLE','IMG_20260210_155213477','IMG_20260219_142510485_HDR','IMG_20260219_142512986','IMG_20260219_142519947','IMG_20260219_142521815','IMG_20260219_142524445','IMG_20260219_142534721','IMG_20260219_142536624','IMG_20260219_142545367','IMG_20260219_142559115','IMG_20260219_142606381','IMG_20260219_142610619','IMG_20260219_142613571','IMG_20260219_142615361','IMG_20260219_142622626_HDR','IMG_20260219_142627922_HDR','IMG_20260219_143437693_HDR','IMG_20260308_162651873','IMG_20260313_164358492_HDR','IMG_20260313_164358492_HDR~2','IMG_20260313_164404817_HDR','IMG_20260411_174657314','IMG_20260411_174706500','IMG_20260411_175831699','IMG_20260411_175842333','IMG_20260421_153727918','IMG_20260421_153733603','IMG_20260421_153739017','IMG_20260421_153742915','IMG_20260421_153745257','IMG_20260421_153904156','IMG_20260421_153907436','IMG_20260421_153912093_HDR','IMG_20260421_155720226','IMG_20260421_155801128-COLLAGE','IMG_20260421_155801128','IMG_20260421_155854643','IMG_20260421_160118899','IMG_20260421_160125625','IMG_20260421_160136221','IMG_20260421_160141539','IMG_20260422_134241295_HDR','IMG_20260422_134243060','IMG_20260510_162936477','IMG_20260510_162938304','IMG_20260510_162946104_HDR','IMG_20260510_164448530','IMG_20260510_164454334_HDR','IMG_20260510_164457121','IMG_20260510_164500314','IMG_20260510_164509543_HDR','IMG_20260510_164511286_HDR','IMG_20260510_164513116_HDR','IMG_20260510_164514959_HDR','IMG_20260510_164516467','IMG_20260510_164519222','IMG_20260510_164631622_HDR','IMG_20260510_164634560_HDR','IMG_20260523_173312565','IMG_20260523_173313419','IMG_20260523_173318841','IMG_20260523_173319854','IMG_20260523_173325009','IMG_20260719_144715399_HDR','IMG_20260719_144729580','IMG_20260719_144734537','IMG_20260719_144735415','IMG_20260719_144739155','IMG_20260719_144743345_HDR','IMG_20260719_144749431','IMG_20260719_144850344','IMG_20260719_144857755_HDR','IMG_20260802_162302712','IMG_20260802_162312703','IMG_20260802_162341524_HDR','IMG_20260802_162346401','IMG_20260802_162349498','IMG_20260802_162401329','IMG_20260802_162431407','IMG_20260802_162438828','IMG_20260802_162505194','IMG_20260802_162517178','IMG_20260808_170116426_HDR','IMG_20260808_174438899_HDR','IMG_20260808_174441003_HDR','IMG_20260808_174443177_HDR','IMG_20260808_174447089','IMG_20260808_174448381_HDR','IMG_20260822_183300871','IMG_20260822_183304362','IMG_20260822_183311753','IMG_20260822_183324278','IMG_20260822_183337433','IMG_20260822_183340955','IMG_20260822_183342117']);
+    function withThumbs(m) {
+        const base = m.src.split('/').pop().replace(/\.(jpe?g|png)$/i, '');
+        const has = m.type !== 'video' && WR_THUMBS.has(base);
+        return Object.assign(m, {
+            md: has ? 'wrapped-media/md/' + base + '.webp' : m.src,
+            sm: has ? 'wrapped-media/sm/' + base + '.webp' : m.src
+        });
+    }
+    const WR_REEL = { src: 'wrapped-media/momentos.mp4', poster: 'wrapped-media/momentos.webp', fecha: '10 Mar 2026' };
 
     const fmt = n => Math.round(n).toLocaleString('es-MX');
     // Comillas simples: estas URLs van dentro de atributos style="..."
@@ -66,7 +74,7 @@
     // ── Datos ──────────────────────────────────────────
     function computeStats() {
         const raw = (typeof albumMedia !== 'undefined' && Array.isArray(albumMedia)) ? albumMedia : [];
-        const media = raw.filter(m => m && m.src).map(m => Object.assign({}, m, { d: parseDate(m.date) }));
+        const media = raw.filter(m => m && m.src).map(m => withThumbs(Object.assign({}, m, { d: parseDate(m.date) })));
         const imgs = media.filter(m => m.type !== 'video');
         const vids = media.filter(m => m.type === 'video');
         const dated = imgs.filter(m => m.d).sort((a, b) => a.d - b.d);
@@ -87,17 +95,17 @@
         });
         const bestItems = bestMonth !== null ? byMonth[bestMonth] : [];
         const bestImgs = bestItems.filter(m => m.type !== 'video');
-        const lightOf = list => list.filter(m => kb(m) <= LIGHT_KB);
-        const light = lightOf(imgs);
-        const bestLight = lightOf(bestImgs);
-        const collage = pickSpread(bestLight.length >= 4 ? bestLight : (bestImgs.length >= 4 ? bestImgs : imgs), 4);
+        const collage = pickSpread(bestImgs.length >= 4 ? bestImgs : imgs, 4);
 
-        // Una foto por día: la más liviana de ese día
-        const byDay = new Map();
+        // Una foto por día (la del medio de ese día)
+        const days_ = new Map();
         dated.forEach(m => {
             const k = m.d.toDateString();
-            if (!byDay.has(k) || kb(m) < kb(byDay.get(k))) byDay.set(k, m);
+            if (!days_.has(k)) days_.set(k, []);
+            days_.get(k).push(m);
         });
+        const byDay = new Map();
+        days_.forEach((list, k) => byDay.set(k, list[Math.floor(list.length / 2)]));
         const montage = Array.from(byDay.values());
 
         return {
@@ -111,9 +119,9 @@
             collage,
             montage: montage.length ? montage : imgs.slice(0, 12),
             memoryDays: byDay.size,
-            mosaic: pickSpread(light.length >= 16 ? light : imgs, 16),
-            video: vids.length ? vids.slice().sort((a, b) => kb(a) - kb(b))[0] : null,
-            cover: pickSpread(light.length ? light : imgs, 1)[0] || null
+            mosaic: pickSpread(imgs, 16),
+            video: vids.length ? WR_REEL : null,
+            cover: pickSpread(imgs, 1)[0] || null
         };
     }
 
@@ -216,7 +224,7 @@
 
     // ── Diapositivas ───────────────────────────────────
     function bgPhoto(m) {
-        return m ? '<div class="wr-bg-photo" style="background-image:' + cssUrl(m.src) + '"></div><div class="wr-bg-shade"></div>' : '';
+        return m ? '<div class="wr-bg-photo" style="background-image:' + cssUrl(m.md) + '"></div><div class="wr-bg-shade"></div>' : '';
     }
     const blobs = '<div class="wr-blob" style="background:#ff4f9a;top:-80px;left:-80px"></div>' +
                   '<div class="wr-blob" style="background:#7b2ff7;bottom:-100px;right:-90px;animation-delay:-4s"></div>';
@@ -235,7 +243,7 @@
         });
 
         slides.push({
-            dur: 6500, preload: st.first ? [st.first.src] : [],
+            dur: 6500, preload: st.first ? [st.first.md] : [],
             html: bgPhoto(st.first) + '<div class="wr-content">' +
                 '<div class="wr-kicker wr-in">Todo empezó un</div>' +
                 '<div class="wr-title wr-in d1">' + prettyDate(C.inicio) + '</div>' +
@@ -261,9 +269,9 @@
 
         if (st.total) {
             slides.push({
-                dur: 7000, preload: st.mosaic.map(m => m.src),
+                dur: 7000, preload: st.mosaic.map(m => m.sm),
                 html: '<div class="wr-mosaic">' + st.mosaic.map((m, i) =>
-                        '<div style="background-image:' + cssUrl(m.src) + ';animation-delay:' + (i * 0.07).toFixed(2) + 's"></div>').join('') +
+                        '<div style="background-image:' + cssUrl(m.sm) + ';animation-delay:' + (i * 0.07).toFixed(2) + 's"></div>').join('') +
                     '</div><div class="wr-content"><div class="wr-count-card wr-in d2">' +
                     '<div class="wr-kicker">Este año guardamos</div>' +
                     '<div class="wr-huge">' + st.total + '</div>' +
@@ -274,13 +282,13 @@
 
         if (st.bestMonthName) {
             slides.push({
-                dur: 7500, cls: 'wr-grad-3', preload: st.collage.map(m => m.src),
+                dur: 7500, cls: 'wr-grad-3', preload: st.collage.map(m => m.sm),
                 html: '<div class="wr-content">' +
                     '<div class="wr-kicker wr-in">El mes en que más te presumí</div>' +
                     '<div class="wr-title wr-in d1">' + st.bestMonthName + '</div>' +
                     '<div class="wr-text wr-in d1">con ' + st.bestMonthCount + ' recuerdos 📸</div>' +
                     '<div class="wr-collage wr-in d2">' + st.collage.map(m =>
-                        '<div style="background-image:' + cssUrl(m.src) + '"></div>').join('') + '</div></div>'
+                        '<div style="background-image:' + cssUrl(m.sm) + '"></div>').join('') + '</div></div>'
             });
         }
 
@@ -288,7 +296,7 @@
             const STEP = 520;
             let last = -1;
             slides.push({
-                dur: st.montage.length * STEP + 1600, cls: 'wr-grad-3', preload: st.montage.map(m => m.src),
+                dur: st.montage.length * STEP + 1600, cls: 'wr-grad-3', preload: st.montage.map(m => m.md),
                 html: '<div class="wr-flash"></div><div class="wr-bg-shade"></div>' +
                     '<div class="wr-content" style="position:absolute;top:70px;left:0;right:0">' +
                     '<div class="wr-kicker">Nuestro año en</div>' +
@@ -299,12 +307,12 @@
                     const i = Math.min(st.montage.length - 1, Math.floor(t / STEP));
                     // Solo mostrar fotos que ya bajaron, para no dejar huecos en blanco
                     let j = i;
-                    while (j >= 0 && !isLoaded(st.montage[j].src)) j--;
+                    while (j >= 0 && !isLoaded(st.montage[j].md)) j--;
                     const key = j >= 0 ? j : -1 - i;
                     if (key === last) return;
                     last = key;
                     const m = st.montage[j >= 0 ? j : i];
-                    if (j >= 0) el.querySelector('.wr-flash').style.backgroundImage = cssUrl(m.src);
+                    if (j >= 0) el.querySelector('.wr-flash').style.backgroundImage = cssUrl(m.md);
                     el.querySelector('.wr-flash-date').textContent = m.d ? prettyDate(m.d) : (m.date || '');
                 }
             });
@@ -313,10 +321,18 @@
         if (st.video) {
             slides.push({
                 dur: 9000,
-                html: '<video class="wr-video" muted playsinline loop preload="auto" src="' + encodeURI(st.video.src) + '"></video>' +
+                html: '<video class="wr-video" muted playsinline loop preload="auto" poster="' + encodeURI(st.video.poster) + '" src="' + encodeURI(st.video.src) + '"></video>' +
                     '<div class="wr-bg-shade"></div><div class="wr-content" style="margin-top:auto">' +
-                    '<div class="wr-kicker wr-in">' + esc(st.video.date || '') + '</div>' +
+                    '<div class="wr-kicker wr-in">' + esc(st.video.fecha || '') + '</div>' +
                     '<div class="wr-title wr-in d1">Este momento lo repetiría mil veces</div></div>',
+                onMount(el) {
+                    // Usar el video que ya se venía cargando desde que se abrió el Wrapped
+                    const v = el.querySelector('video');
+                    if (reelEl && reelEl.getAttribute('src') === v.getAttribute('src')) {
+                        reelEl.className = v.className;
+                        v.replaceWith(reelEl);
+                    }
+                },
                 onShow(el) { const v = el.querySelector('video'); v.currentTime = 0; v.play().catch(() => {}); },
                 onHide(el) { const v = el.querySelector('video'); if (v) v.pause(); },
                 onPause(el, p) { const v = el.querySelector('video'); if (v) (p ? v.pause() : v.play().catch(() => {})); }
@@ -389,11 +405,11 @@
         });
 
         slides.push({
-            dur: null, interactive: true, cls: 'wr-grad-3', preload: st.cover ? [st.cover.src] : [],
+            dur: null, interactive: true, cls: 'wr-grad-3', preload: st.cover ? [st.cover.sm] : [],
             html: '<div class="wr-content">' +
                 '<div class="wr-kicker wr-in">Nuestro 2026, en resumen</div>' +
                 '<div class="wr-summary wr-in d1"><div class="wr-summary-head">' +
-                (st.cover ? '<div class="ph" style="background-image:' + cssUrl(st.cover.src) + '"></div>' : '') +
+                (st.cover ? '<div class="ph" style="background-image:' + cssUrl(st.cover.sm) + '"></div>' : '') +
                 '<div><h3>' + esc(C.nombre) + ' & yo</h3><small style="opacity:.75">desde el ' + prettyDate(C.inicio) + '</small></div></div>' +
                 '<div class="wr-summary-grid">' +
                 '<div><small>Días juntos</small><b>' + fmt(st.days) + '</b></div>' +
@@ -502,11 +518,39 @@
         }
     }
 
-    function enqueueAll() {
+    function enqueueAll(list) {
         queue = [];
-        slides.forEach(s => (s.preload || []).forEach(src => { if (!preloaded.has(src)) queue.push(src); }));
+        (list || slides).forEach(s => (s.preload || []).forEach(src => { if (!preloaded.has(src)) queue.push(src); }));
         pump();
     }
+
+    // El video se empieza a cargar en un elemento propio desde el inicio
+    let reelEl = null;
+    function warmReel(st) {
+        if (!st.video || reelEl) return;
+        reelEl = document.createElement('video');
+        reelEl.muted = true;
+        reelEl.setAttribute('muted', '');
+        reelEl.setAttribute('playsinline', '');
+        reelEl.loop = true;
+        reelEl.preload = 'auto';
+        reelEl.poster = encodeURI(st.video.poster);
+        reelEl.setAttribute('src', encodeURI(st.video.src));
+        reelEl.load();
+    }
+
+    // Precarga silenciosa: cuando la página ya cargó y está tranquila, baja las
+    // fotos del Wrapped (≈1 MB en total) para que al abrirlo ya estén listas.
+    function warmUp() {
+        if (running) return;
+        const c = navigator.connection;
+        if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+        try { enqueueAll(buildSlides(computeStats())); } catch (e) { }
+    }
+    window.addEventListener('load', () => {
+        const idle = window.requestIdleCallback || (fn => setTimeout(fn, 2500));
+        setTimeout(() => idle(warmUp), 2500);
+    });
 
     function preload(i) {
         const s = slides[i];
@@ -593,8 +637,10 @@
 
     function start() {
         ensureDom();
-        slides = buildSlides(computeStats());
+        const st = computeStats();
+        slides = buildSlides(st);
         enqueueAll();
+        warmReel(st);
         barsEl.innerHTML = slides.map(() => '<div class="wr-bar"><i></i></div>').join('');
         slidesEl.innerHTML = '';
         cur = null;
