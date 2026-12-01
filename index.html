@@ -18,6 +18,7 @@
     </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="garden-letter.css">
+    <link rel="stylesheet" href="wrapped.css">
 </head>
 <body>
 
@@ -43,7 +44,8 @@
             <button onclick="go('estrellas')" class="nav-btn" id="btn-estrellas">⭐ Nuestras Estrellas</button>
             <button onclick="go('voces')" class="nav-btn" id="btn-voces">🎙️ Mis Voces</button>
             <button onclick="go('carta')" class="nav-btn" id="btn-carta">📜 Carta Viva <span class="nav-new-badge">NUEVO</span></button>
-            <button onclick="go('jardin')" class="nav-btn" id="btn-jardin">🌸 Nuestro Jardín <span class="nav-new-badge">NUEVO</span></button>
+            <button onclick="go('jardin')" class="nav-btn" id="btn-jardin">🌸 Nuestro Jardín</button>
+            <button onclick="go('wrapped')" class="nav-btn" id="btn-wrapped">🎁 Nuestro 2026 <span class="nav-new-badge">NUEVO</span></button>
             <button onclick="showNovedadesModalOnly()" class="nav-btn" id="btn-novedades">✨ Novedades</button>
         </nav>
     </div>
@@ -110,9 +112,12 @@
                     <div style="display: inline-block; background: linear-gradient(135deg, #ff4081, #ff79b0); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 12px; border-radius: 12px; letter-spacing: 0.5px; margin-bottom: 8px;">
                         ✨ NUEVAS SORPRESAS PARA CLEIDIS
                     </div>
-                    <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.9rem; color: var(--primary); margin: 4px 0 8px;">¡Dos nuevos rincones de amor!</h3>
-                    <p style="font-size: 0.88rem; color: var(--text); opacity: 0.85; margin-bottom: 14px;">Descubre la carta que se escribe en vivo y la rosa mágica que florece con tu amor diario:</p>
+                    <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.9rem; color: var(--primary); margin: 4px 0 8px;">¡Nuestro 2026, en historias!</h3>
+                    <p style="font-size: 0.88rem; color: var(--text); opacity: 0.85; margin-bottom: 14px;">Todo nuestro año juntos, con nuestras fotos, videos y música. Ponte cómoda y sube el volumen 🔊</p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn" style="padding: 10px 18px; font-size: 0.88rem; background: linear-gradient(135deg, #2a0b45, #ff4f9a); display: inline-flex; align-items: center; gap: 6px;" onclick="openWrapped()">
+                            🎁 Ver Nuestro 2026
+                        </button>
                         <button class="btn" style="padding: 10px 18px; font-size: 0.88rem; background: var(--gradient); display: inline-flex; align-items: center; gap: 6px;" onclick="go('carta')">
                             📜 Abrir Carta Viva
                         </button>
@@ -1189,6 +1194,17 @@
             </div>
         </section>
 
+        <!-- SECCIÓN: NUESTRO 2026 (WRAPPED) -->
+        <section id="wrapped" class="section">
+            <div class="wr-launch-card">
+                <h2>Nuestro 2026</h2>
+                <p style="margin-bottom:0">Cleidis, este año lo vivimos juntos</p>
+                <div class="wr-launch-big"><span id="wr-launch-days">0</span> días</div>
+                <p>Te preparé un resumen de nuestro año en historias: fotos, videos, música y algo que quería decirte. Sube el volumen 🔊</p>
+                <button class="wr-launch-btn" onclick="openWrapped()">▶ Empezar</button>
+            </div>
+        </section>
+
     </div>
 
 
@@ -1200,6 +1216,10 @@
             <p style="color: var(--text); font-weight: 700; font-size: 1rem; margin-bottom: 16px;">He añadido nuevas novedades para ti:</p>
             
             <ul style="text-align: left; margin-bottom: 20px; color: var(--text); font-size: 0.95rem; line-height: 1.6; list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px; padding: 10px 12px; background: linear-gradient(135deg, rgba(42,11,69,0.10), rgba(255,79,154,0.14)); border-radius: 12px; border-left: 3px solid #ff4f9a;">
+                    <span style="display:inline-block; background:linear-gradient(135deg,#ff4081,#ff79b0); color:#fff; font-size:0.68rem; font-weight:800; padding:2px 8px; border-radius:10px; margin-bottom:4px;">NUEVO</span><br>
+                    🎁 <b>Nuestro 2026:</b> Todo nuestro año juntos en historias, con nuestras fotos, videos, música, un quiz y una carta que se escribe sola. ¡Sube el volumen! 🔊
+                </li>
                 <li style="margin-bottom: 10px; padding: 8px 12px; background: rgba(138,58,185,0.06); border-radius: 12px; border-left: 3px solid var(--primary);">
                     📜 <b>Carta Viva:</b> Palabras que cobran vida en tiempo real con tinta del corazón y pluma mágica.
                 </li>
@@ -1218,6 +1238,7 @@
             </ul>
 
             <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+                <button class="btn" style="padding: 9px 14px; font-size: 0.85rem; background: linear-gradient(135deg, #2a0b45, #ff4f9a);" onclick="closeNovedadesAndUnlock('wrapped'); openWrapped();">Ver Nuestro 2026 🎁</button>
                 <button class="btn" style="padding: 9px 14px; font-size: 0.85rem; background: var(--gradient);" onclick="closeNovedadesAndUnlock('carta')">Ir a Carta Viva 📜</button>
                 <button class="btn" style="padding: 9px 14px; font-size: 0.85rem; background: linear-gradient(135deg, #ff758c, #ff7eb3);" onclick="closeNovedadesAndUnlock('jardin')">Ir al Jardín 🌸</button>
             </div>
@@ -1259,6 +1280,7 @@
     <script src="voice.js"></script>
     <script src="particles.js"></script>
     <script src="garden-letter.js"></script>
+    <script src="wrapped.js"></script>
 
     <script>
         // Registrar Service Worker para PWA con detección de actualizaciones

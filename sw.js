@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuestro-amor-v3';
+const CACHE_NAME = 'nuestro-amor-v4';
 const urlsToCache = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const urlsToCache = [
   './firebase-init.js',
   './voice.js',
   './particles.js',
+  './wrapped.js',
+  './wrapped.css',
   './manifest.json',
   'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap'
 ];
